@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm So Sorry! 🥺</title>
+    <style>
+        /* Dynamic, warm, cafe-inspired animated background */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ffd1dc, #ffdfba, #e2f0cb, #f3e5f5);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow-x: hidden;
+            color: #4a4a4a;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        /* Pie Chart Styles */
+        .chart-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+        }
+
+        .pie-chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff9ff3 0% 5%, 
+                #feca57 5% 10%, 
+                #a29bfe 10% 100%
+            );
+            margin: 0 auto 20px auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .legend {
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .legend span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        /* Cafe Aaosa Memory Section */
+        .memory-lane {
+            background: #fff;
+            padding: 20px;
+            border: 2px dashed #ff9ff3;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #btn-yes {
+            background-color: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        #btn-yes:hover {
+            transform: scale(1.1);
+        }
+
+        #btn-no {
+            background-color: #c8d6e5;
+            color: #576574;
+            position: absolute;
+            margin-left: 20px;
+        }
+
+        /* Success Screen */
+        #success-screen {
+            display: none;
+            text-align: center;
+        }
+        
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-screen">
+        <h1>I'm So Sorry! 🥺</h1>
+        <p>I know ki maine mess up kiya. I hate it when you get hurt. Please forgive me</p>
+
+        <div class="chart-container">
+            <h3>Why I Didn't Call:</h3>
+            <div class="pie-chart"></div>
+            <div class="legend">
+                <div><span style="background: #ff9ff3;"></span> 5% Thought you were busy</div>
+                <div><span style="background: #feca57;"></span> 5% Aap reply kardoge</div>
+                <div><span style="background: #a29bfe;"></span> 90% Mera dimag ghaas charne gaya tha</div>
+            </div>
+        </div>
+
+        <div class="memory-lane">
+            "Please forgive this idiot." ❤️
+        </div>
+
+        <h3>Will you forgive me?</h3>
+        
+        <div class="buttons">
+            <button id="btn-yes">Yes</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <div class="container" id="success-screen">
+        <h1 class="pulse">Yay! Thank you! ❤️</h1>
+        <p>You're the best. I promise to make it up to you.</p>
+        <p style="font-size: 40px; margin: 20px 0;">📞</p>
+        <p></p>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const mainScreen = document.getElementById('main-screen');
+        const successScreen = document.getElementById('success-screen');
+
+        // Make the "No" button run away
+        const moveButton = () => {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 50);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${Math.max(10, x)}px`;
+            btnNo.style.top = `${Math.max(10, y)}px`;
+        };
+
+        btnNo.addEventListener('mouseover', moveButton);
+        btnNo.addEventListener('touchstart', moveButton); // For mobile users!
+
+        // When she finally clicks "Yes"
+        btnYes.addEventListener('click', () => {
+            mainScreen.style.display = 'none';
+            successScreen.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
